@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newton's World – Khám Phá 3 Định Luật Newton</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0e1a;
+    --card: #141828;
+    --card2: #1a2035;
+    --border: #2a3050;
+    --accent1: #f5c842;
+    --accent2: #4fc3f7;
+    --accent3: #66bb6a;
+    --accent4: #ef5350;
+    --text: #e8ecf5;
+    --muted: #8892aa;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── STARS BACKGROUND ── */
+  #stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .star { position: absolute; border-radius: 50%; background: #fff; animation: twinkle var(--d, 3s) ease-in-out infinite; opacity: 0; }
+  @keyframes twinkle { 0%,100%{opacity:0} 50%{opacity:var(--op,0.7)} }
+
+  /* ── HEADER ── */
+  header {
+    position: relative; z-index: 10;
+    text-align: center;
+    padding: 48px 20px 28px;
+    background: linear-gradient(180deg, #0b0e1a 0%, transparent 100%);
+  }
+  .logo-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, #f5c84222, #4fc3f722);
+    border: 1px solid var(--border);
+    border-radius: 100px; padding: 6px 18px; font-size: 13px;
+    color: var(--accent2); margin-bottom: 18px; letter-spacing: 1px;
+    text-transform: uppercase; font-weight: 700;
+  }
+  header h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    background: linear-gradient(135deg, var(--accent1) 0%, var(--accent2) 60%, #a78bfa 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 12px;
+  }
+  header p { color: var(--muted); font-size: 1rem; max-width: 480px; margin: 0 auto 28px; line-height: 1.6; }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    display: flex; justify-content: center; gap: 10px;
+    flex-wrap: wrap; padding: 0 20px; position: relative; z-index: 10;
+    margin-bottom: 40px;
+  }
+  .tab-btn {
+    padding: 10px 24px; border-radius: 100px; border: 2px solid var(--border);
+    background: var(--card); color: var(--muted); font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: all .25s;
+    position: relative; overflow: hidden;
+  }
+  .tab-btn:hover { border-color: var(--accent2); color: var(--accent2); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    border-color: transparent; color: #0b0e1a;
+    box-shadow: 0 0 20px #f5c84255;
+  }
+  .tab-num {
+    display: inline-block; width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(255,255,255,0.2); font-size: 11px; line-height: 22px;
+    text-align: center; margin-right: 6px;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .page { display: none; animation: fadeUp .4s ease; }
+  .page.active { display: block; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  .container { max-width: 960px; margin: 0 auto; padding: 0 20px 80px; position: relative; z-index: 5; }
+
+  /* ── SECTION HEADER ── */
+  .law-header {
+    display: flex; align-items: flex-start; gap: 20px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px 32px; margin-bottom: 28px;
+  }
+  .law-icon {
+    font-size: 3rem; flex-shrink: 0;
+    width: 72px; height: 72px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .law-icon.l1 { background: linear-gradient(135deg, #f5c84233, #f5c84211); }
+  .law-icon.l2 { background: linear-gradient(135deg, #4fc3f733, #4fc3f711); }
+  .law-icon.l3 { background: linear-gradient(135deg, #66bb6a33, #66bb6a11); }
+  .law-title { font-size: 1.5rem; font-weight: 900; margin-bottom: 6px; }
+  .law-title.l1 { color: var(--accent1); }
+  .law-title.l2 { color: var(--accent2); }
+  .law-title.l3 { color: var(--accent3); }
+  .law-desc { color: var(--muted); line-height: 1.6; font-size: 0.95rem; }
+  .law-formula {
+    margin-top: 10px; display: inline-block;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 14px;
+    font-family: 'Space Grotesk', monospace; font-size: 1rem; font-weight: 700;
+    color: var(--text); letter-spacing: 0.5px;
+  }
+
+  /* ── EXPERIMENT CARD ── */
+  .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+  @media(max-width:640px){ .exp-grid{grid-template-columns:1fr;} }
+  .exp-card {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px; cursor: pointer;
+    transition: all .25s; position: relative; overflow: hidden;
+  }
+  .exp-card::before {
+    content: ''; position: absolute; inset: 0; opacity: 0;
+    transition: opacity .3s;
+  }
+  .exp-card.l1::before { background: radial-gradient(circle at 70% 30%, #f5c84215 0%, transparent 70%); }
+  .exp-card.l2::before { background: radial-gradient(circle at 70% 30%, #4fc3f715 0%, transparent 70%); }
+  .exp-card.l3::before { background: radial-gradient(circle at 70% 30%, #66bb6a15 0%, transparent 70%); }
+  .exp-card:hover { border-color: var(--accent2); transform: translateY(-3px); box-shadow: 0 10px 40px rgba(0,0,0,0.4); }
+  .exp-card:hover::before { opacity: 1; }
+  .exp-card.active-exp { border-color: var(--accent2); }
+  .exp-badge {
+    font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 100px; margin-bottom: 12px; display: inline-block;
+  }
+  .badge-l1 { background: #f5c84222; color: var(--accent1); }
+  .badge-l2 { background: #4fc3f722; color: var(--accent2); }
+  .badge-l3 { background: #66bb6a22; color: var(--accent3); }
+  .exp-card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 8px; }
+  .exp-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+
+  /* ── SIM PANEL ── */
+  .sim-panel {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px; margin-top: 24px;
+  }
+  .sim-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+  .sim-canvas-wrap {
+    background: #080b14; border-radius: 12px; border: 1px solid var(--border);
+    overflow: hidden; position: relative; margin-bottom: 24px;
+    min-height: 200px;
+  }
+  canvas { display: block; width: 100%; }
+
+  /* ── CONTROLS ── */
+  .controls { display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px; }
+  .control-group { flex: 1; min-width: 160px; }
+  .control-group label {
+    display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted);
+    margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .control-group label span { color: var(--accent2); font-size: 0.95rem; font-weight: 900; }
+  input[type=range] {
+    -webkit-appearance: none; width: 100%; height: 6px;
+    border-radius: 3px; outline: none; cursor: pointer;
+    background: var(--border);
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--accent2); box-shadow: 0 0 10px var(--accent2);
+    cursor: pointer; transition: transform .15s;
+  }
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    padding: 10px 24px; border-radius: 100px; border: none;
+    font-family: 'Nunito', sans-serif; font-size: 0.9rem; font-weight: 800;
+    cursor: pointer; transition: all .2s; letter-spacing: 0.5px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent1), #f09d10);
+    color: #0b0e1a; box-shadow: 0 4px 16px #f5c84240;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px #f5c84255; }
+  .btn-secondary {
+    background: var(--card2); border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .btn-secondary:hover { border-color: var(--accent2); color: var(--accent2); }
+  .btn-green { background: linear-gradient(135deg, var(--accent3), #388e3c); color: #fff; box-shadow: 0 4px 16px #66bb6a40; }
+  .btn-green:hover { transform: translateY(-2px); }
+
+  /* ── INFO BOX ── */
+  .info-box {
+    background: rgba(79,195,247,0.07); border: 1px solid rgba(79,195,247,0.2);
+    border-radius: 12px; padding: 16px 20px; margin-top: 20px;
+    font-size: 0.9rem; line-height: 1.6; color: var(--text);
+  }
+  .info-box .info-label {
+    font-size: 0.75rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--accent2); margin-bottom: 8px;
+  }
+
+  /* ── QUIZ ── */
+  .quiz-card {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px; margin-bottom: 20px;
+  }
+  .quiz-q { font-size: 1.05rem; font-weight: 700; margin-bottom: 20px; line-height: 1.5; }
+  .quiz-q .q-num { color: var(--accent1); font-size: 1.3rem; font-weight: 900; margin-right: 8px; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-opt {
+    padding: 12px 18px; border-radius: 10px; border: 2px solid var(--border);
+    background: var(--card); cursor: pointer; transition: all .2s;
+    font-size: 0.92rem; font-weight: 600; text-align: left;
+  }
+  .quiz-opt:hover { border-color: var(--accent2); background: #4fc3f710; }
+  .quiz-opt.correct { border-color: var(--accent3); background: #66bb6a18; color: var(--accent3); }
+  .quiz-opt.wrong { border-color: var(--accent4); background: #ef535018; color: var(--accent4); }
+  .quiz-explain {
+    margin-top: 14px; padding: 14px 16px; border-radius: 10px;
+    background: rgba(102,187,106,0.1); border: 1px solid rgba(102,187,106,0.25);
+    font-size: 0.88rem; line-height: 1.6; color: var(--text); display: none;
+  }
+  .quiz-score {
+    text-align: center; padding: 40px 20px;
+    background: var(--card2); border: 1px solid var(--border); border-radius: var(--radius);
+  }
+  .score-num {
+    font-size: 5rem; font-weight: 900;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    line-height: 1;
+  }
+  .score-label { color: var(--muted); margin-top: 8px; font-size: 1rem; }
+
+  /* ── ABOUT PAGE ── */
+  .about-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media(max-width:640px){ .about-grid{grid-template-columns:1fr;} }
+  .about-card {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px; text-align: center;
+  }
+  .about-icon { font-size: 2.6rem; margin-bottom: 16px; }
+  .about-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 10px; }
+  .about-card p { color: var(--muted); font-size: 0.87rem; line-height: 1.6; }
+
+  .divider {
+    border: none; height: 1px; background: var(--border); margin: 32px 0;
+  }
+
+  /* ── TOOLTIP ── */
+  .tip { position: relative; display: inline-block; cursor: help; }
+  .tip::after {
+    content: attr(data-tip);
+    position: absolute; bottom: 130%; left: 50%; transform: translateX(-50%);
+    background: #1e2540; border: 1px solid var(--border);
+    color: var(--text); font-size: 0.78rem; padding: 6px 12px; border-radius: 8px;
+    white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s;
+    z-index: 100;
+  }
+  .tip:hover::after { opacity: 1; }
+
+  /* ── READOUT ── */
+  .readout-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .readout {
+    flex: 1; min-width: 100px;
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 14px;
+    font-family: 'Space Grotesk', monospace;
+  }
+  .readout-lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+  .readout-val { font-size: 1.1rem; font-weight: 700; color: var(--accent2); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div id="stars"></div>
+
+<!-- Header -->
+<header>
+  <div class="logo-badge">⚛️ &nbsp;Newton's World &nbsp;·&nbsp; Physics Lab</div>
+  <h1>Khám Phá 3 Định Luật Newton</h1>
+  <p>Học vật lý qua thí nghiệm tương tác, điều chỉnh thông số thực tế và thách thức kiến thức của bạn!</p>
+</header>
+
+<!-- Tabs -->
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="switchTab('law1')"><span class="tab-num">1</span>Định Luật I</button>
+  <button class="tab-btn" onclick="switchTab('law2')"><span class="tab-num">2</span>Định Luật II</button>
+  <button class="tab-btn" onclick="switchTab('law3')"><span class="tab-num">3</span>Định Luật III</button>
+  <button class="tab-btn" onclick="switchTab('quiz')"><span class="tab-num">🧪</span>Kiểm Tra</button>
+  <button class="tab-btn" onclick="switchTab('about')"><span class="tab-num">ℹ</span>Giới Thiệu</button>
+</div>
+
+<!-- ===================== PAGE: LAW 1 ===================== -->
+<div id="page-law1" class="page active">
+<div class="container">
+  <div class="law-header">
+    <div class="law-icon l1">🚀</div>
+    <div>
+      <div class="law-title l1">Định Luật I – Quán Tính (Inertia)</div>
+      <div class="law-desc">Một vật sẽ <strong>giữ nguyên trạng thái</strong> đứng yên hoặc chuyển động thẳng đều nếu không có lực nào tác dụng lên nó (hoặc tổng lực bằng 0).</div>
+      <div class="law-formula">ΣF = 0 &nbsp;⟹&nbsp; a = 0</div>
+    </div>
+  </div>
+
+  <div class="exp-grid">
+    <div class="exp-card l1 active-exp" onclick="selectExp1('coin')">
+      <div class="exp-badge badge-l1">🪙 Thí nghiệm</div>
+      <h3>Đồng xu & Tờ giấy</h3>
+      <p>Kéo tờ giấy nhanh ra khỏi bàn – đồng xu vẫn đứng yên do quán tính!</p>
+    </div>
+    <div class="exp-card l1" onclick="selectExp1('car')">
+      <div class="exp-badge badge-l1">🚗 Thực tế</div>
+      <h3>Hành khách trong xe</h3>
+      <p>Xe phanh gấp – người ngồi tiếp tục lao về phía trước theo quán tính.</p>
+    </div>
+  </div>
+
+  <!-- SIM: COIN -->
+  <div id="sim-coin" class="sim-panel">
+    <div class="sim-title">🪙 Thí nghiệm: Đồng xu & Tờ giấy</div>
+    <div class="sim-canvas-wrap">
+      <canvas id="canvas1a" width="800" height="220"></canvas>
+    </div>
+    <div class="readout-row">
+      <div class="readout"><div class="readout-lbl">Tốc độ kéo giấy</div><div class="readout-val" id="rd-speed1">2.0 m/s</div></div>
+      <div class="readout"><div class="readout-lbl">Lực ma sát (ước tính)</div><div class="readout-val" id="rd-friction1">0.05 N</div></div>
+      <div class="readout"><div class="readout-lbl">Kết quả</div><div class="readout-val" id="rd-result1" style="color:#66bb6a">–</div></div>
+    </div>
+    <div class="controls">
+      <div class="control-group">
+        <label>Tốc độ kéo giấy: <span id="spd-val">2.0</span> m/s</label>
+        <input type="range" id="pull-speed" min="0.5" max="5" step="0.1" value="2" oninput="updateSim1Controls()">
+      </div>
+      <div class="control-group">
+        <label>Khối lượng đồng xu: <span id="mass-val">50</span> g</label>
+        <input type="range" id="coin-mass" min="10" max="200" step="10" value="50" oninput="updateSim1Controls()">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="runSim1()">▶ Chạy thí nghiệm</button>
+      <button class="btn btn-secondary" onclick="resetSim1()">↺ Đặt lại</button>
+    </div>
+    <div class="info-box">
+      <div class="info-label">💡 Giải thích khoa học</div>
+      Khi kéo giấy <strong>nhanh</strong>, lực ma sát tác dụng lên đồng xu rất nhỏ và thời gian tác dụng rất ngắn → xung lực nhỏ → đồng xu hầu như không dịch chuyển (<em>quán tính</em>). Kéo chậm thì lực ma sát có đủ thời gian gia tốc đồng xu đi theo.
+    </div>
+  </div>
+
+  <!-- SIM: CAR -->
+  <div id="sim-car" class="sim-panel" style="display:none">
+    <div class="sim-title">🚗 Thí nghiệm: Hành khách khi xe phanh gấp</div>
+    <div class="sim-canvas-wrap">
+      <canvas id="canvas1b" width="800" height="220"></canvas>
+    </div>
+    <div class="readout-row">
+      <div class="readout"><div class="readout-lbl">Vận tốc xe</div><div class="readout-val" id="rd-carspeed">60 km/h</div></div>
+      <div class="readout"><div class="readout-lbl">Lực quán tính (ước tính)</div><div class="readout-val" id="rd-inertiaF">–</div></div>
+      <div class="readout"><div class="readout-lbl">An toàn</div><div class="readout-val" id="rd-safe" style="color:#66bb6a">–</div></div>
+    </div>
+    <div class="controls">
+      <div class="control-group">
+        <label>Vận tốc xe: <span id="cv-val">60</span> km/h</label>
+        <input type="range" id="car-speed" min="10" max="120" step="5" value="60" oninput="updateCarControls()">
+      </div>
+      <div class="control-group">
+        <label>Khối lượng hành khách: <span id="pm-val">60</span> kg</label>
+        <input type="range" id="passenger-mass" min="30" max="120" step="5" value="60" oninput="updateCarControls()">
+      </div>
+      <div class="control-group">
+        <label>Có đeo dây an toàn: <span id="belt-val">Có</span></label>
+        <input type="range" id="seatbelt" min="0" max="1" step="1" value="1" oninput="updateCarControls()">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="runSimCar()">▶ Phanh gấp!</button>
+      <button class="btn btn-secondary" onclick="resetSimCar()">↺ Đặt lại</button>
+    </div>
+    <div class="info-box">
+      <div class="info-label">💡 Giải thích khoa học</div>
+      Khi xe phanh gấp, thân xe dừng lại nhưng hành khách tiếp tục chuyển động về phía trước theo <strong>quán tính</strong>. Dây an toàn cung cấp lực kéo ngược lại, bảo vệ người trong xe. Vận tốc càng cao → lực quán tính càng lớn → càng nguy hiểm!
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ===================== PAGE: LAW 2 ===================== -->
+<div id="page-law2" class="page">
+<div class="container">
+  <div class="law-header">
+    <div class="law-icon l2">⚡</div>
+    <div>
+      <div class="law-title l2">Định Luật II – F = ma</div>
+      <div class="law-desc">Gia tốc của một vật tỉ lệ thuận với <strong>lực tác dụng</strong> và tỉ lệ nghịch với <strong>khối lượng</strong> của vật.</div>
+      <div class="law-formula">F = m · a &nbsp;&nbsp;⟹&nbsp;&nbsp; a = F / m</div>
+    </div>
+  </div>
+
+  <div class="exp-grid">
+    <div class="exp-card l2 active-exp" onclick="selectExp2('rocket')">
+      <div class="exp-badge badge-l2">🚀 Mô phỏng</div>
+      <h3>Phóng Tên Lửa</h3>
+      <p>Điều chỉnh lực đẩy và khối lượng nhiên liệu để đạt độ cao mong muốn!</p>
+    </div>
+    <div class="exp-card l2" onclick="selectExp2('slope')">
+      <div class="exp-badge badge-l2">📐 Thực tế</div>
+      <h3>Vật Trượt Dốc</h3>
+      <p>Khám phá mối quan hệ giữa góc nghiêng, khối lượng và gia tốc.</p>
+    </div>
+  </div>
+
+  <!-- SIM: ROCKET -->
+  <div id="sim-rocket" class="sim-panel">
+    <div class="sim-title">🚀 Phóng Tên Lửa – Định Luật II</div>
+    <div class="sim-canvas-wrap">
+      <canvas id="canvas2a" width="800" height="260"></canvas>
+    </div>
+    <div class="readout-row">
+      <div class="readout"><div class="readout-lbl">Lực đẩy</div><div class="readout-val" id="rd-thrust">500 N</div></div>
+      <div class="readout"><div class="readout-lbl">Khối lượng</div><div class="readout-val" id="rd-rmass">50 kg</div></div>
+      <div class="readout"><div class="readout-lbl">Gia tốc (a)</div><div class="readout-val" id="rd-accel">–</div></div>
+      <div class="readout"><div class="readout-lbl">Độ cao</div><div class="readout-val" id="rd-height">0 m</div></div>
+    </div>
+    <div class="controls">
+      <div class="control-group">
+        <label>Lực đẩy (F): <span id="thrust-val">500</span> N</label>
+        <input type="range" id="thrust" min="100" max="2000" step="50" value="500" oninput="updateRocketControls()">
+      </div>
+      <div class="control-group">
+        <label>Khối lượng (m): <span id="rmass-val">50</span> kg</label>
+        <input type="range" id="rocket-mass" min="10" max="200" step="5" value="50" oninput="updateRocketControls()">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="runRocket()">🚀 Phóng!</button>
+      <button class="btn btn-secondary" onclick="resetRocket()">↺ Đặt lại</button>
+    </div>
+    <div class="info-box">
+      <div class="info-label">💡 Giải thích khoa học</div>
+      Gia tốc = (Lực đẩy – Trọng lực) / Khối lượng. Tên lửa chỉ bay lên được khi Lực đẩy > Trọng lực (mg). Tăng lực đẩy <strong>hoặc</strong> giảm khối lượng đều làm gia tốc tăng!
+    </div>
+  </div>
+
+  <!-- SIM: SLOPE -->
+  <div id="sim-slope" class="sim-panel" style="display:none">
+    <div class="sim-title">📐 Vật Trượt Dốc</div>
+    <div class="sim-canvas-wrap">
+      <canvas id="canvas2b" width="800" height="260"></canvas>
+    </div>
+    <div class="readout-row">
+      <div class="readout"><div class="readout-lbl">Góc nghiêng (θ)</div><div class="readout-val" id="rd-angle">30°</div></div>
+      <div class="readout"><div class="readout-lbl">Gia tốc</div><div class="readout-val" id="rd-slp-accel">–</div></div>
+      <div class="readout"><div class="readout-lbl">Vận tốc (sau 2s)</div><div class="readout-val" id="rd-slp-vel">–</div></div>
+    </div>
+    <div class="controls">
+      <div class="control-group">
+        <label>Góc nghiêng: <span id="angle-val">30</span>°</label>
+        <input type="range" id="slope-angle" min="5" max="80" step="1" value="30" oninput="updateSlopeControls()">
+      </div>
+      <div class="control-group">
+        <label>Khối lượng (m): <span id="smass-val">5</span> kg</label>
+        <input type="range" id="slope-mass" min="1" max="30" step="1" value="5" oninput="updateSlopeControls()">
+      </div>
+      <div class="control-group">
+        <label>Ma sát (μ): <span id="mu-val">0.2</span></label>
+        <input type="range" id="mu" min="0" max="0.6" step="0.05" value="0.2" oninput="updateSlopeControls()">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="runSlope()">▶ Thả vật!</button>
+      <button class="btn btn-secondary" onclick="resetSlope()">↺ Đặt lại</button>
+    </div>
+    <div class="info-box">
+      <div class="info-label">💡 Giải thích khoa học</div>
+      a = g·sin(θ) – μ·g·cos(θ). Góc càng lớn → thành phần trọng lực dọc dốc lớn hơn → gia tốc tăng. Khối lượng <strong>không</strong> ảnh hưởng đến gia tốc (vì cả lực và quán tính đều tỉ lệ với m)!
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ===================== PAGE: LAW 3 ===================== -->
+<div id="page-law3" class="page">
+<div class="container">
+  <div class="law-header">
+    <div class="law-icon l3">💥</div>
+    <div>
+      <div class="law-title l3">Định Luật III – Lực & Phản Lực</div>
+      <div class="law-desc">Mọi lực tác dụng đều có một lực phản tác dụng <strong>bằng độ lớn</strong>, <strong>ngược chiều</strong> và trên <strong>cùng một đường thẳng</strong>.</div>
+      <div class="law-formula">F₁₂ = –F₂₁</div>
+    </div>
+  </div>
+
+  <div class="exp-grid">
+    <div class="exp-card l3 active-exp" onclick="selectExp3('balloon')">
+      <div class="exp-badge badge-l3">🎈 Thí nghiệm</div>
+      <h3>Bóng Bay Phản Lực</h3>
+      <p>Thổi bóng rồi thả – không khí phụt ra sau → bóng bay về phía trước!</p>
+    </div>
+    <div class="exp-card l3" onclick="selectExp3('skate')">
+      <div class="exp-badge badge-l3">🛼 Thực tế</div>
+      <h3>Hai Người Đẩy Nhau</h3>
+      <p>Hai người trên ván trượt đẩy nhau – đều bị đẩy ngược chiều nhau!</p>
+    </div>
+  </div>
+
+  <!-- SIM: BALLOON -->
+  <div id="sim-balloon" class="sim-panel">
+    <div class="sim-title">🎈 Bóng Bay Phản Lực</div>
+    <div class="sim-canvas-wrap">
+      <canvas id="canvas3a" width="800" height="220"></canvas>
+    </div>
+    <div class="readout-row">
+      <div class="readout"><div class="readout-lbl">Lượng khí (áp suất)</div><div class="readout-val" id="rd-air">0.5 atm</div></div>
+      <div class="readout"><div class="readout-lbl">Lực đẩy bóng</div><div class="readout-val" id="rd-bforce">–</div></div>
+      <div class="readout"><div class="readout-lbl">Vận tốc bóng</div><div class="readout-val" id="rd-bvel">0 m/s</div></div>
+    </div>
+    <div class="controls">
+      <div class="control-group">
+        <label>Lượng khí thổi vào: <span id="air-val">0.5</span> atm</label>
+        <input type="range" id="balloon-air" min="0.1" max="2" step="0.1" value="0.5" oninput="updateBalloonControls()">
+      </div>
+      <div class="control-group">
+        <label>Khối lượng bóng: <span id="bmass-val">20</span> g</label>
+        <input type="range" id="balloon-mass" min="5" max="80" step="5" value="20" oninput="updateBalloonControls()">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-green" onclick="runBalloon()">💨 Thả bóng!</button>
+      <button class="btn btn-secondary" onclick="resetBalloon()">↺ Đặt lại</button>
+    </div>
+    <div class="info-box">
+      <div class="info-label">💡 Giải thích khoa học</div>
+      Không khí bị đẩy ra phía sau (lực tác dụng) → bóng nhận lực phản tác dụng về phía trước. Đây là nguyên lý hoạt động của <strong>tên lửa</strong>, <strong>máy phản lực</strong>, và thậm chí là bơi của mực nang!
+    </div>
+  </div>
+
+  <!-- SIM: SKATE -->
+  <div id="sim-skate" class="sim-panel" style="display:none">
+    <div class="sim-title">🛼 Hai Người Đẩy Nhau – Định Luật III</div>
+    <div class="sim-canvas-wrap">
+      <canvas id="canvas3b" width="800" height="220"></canvas>
+    </div>
+    <div class="readout-row">
+      <div class="readout"><div class="readout-lbl">Lực đẩy</div><div class="readout-val" id="rd-pushF">100 N</div></div>
+      <div class="readout"><div class="readout-lbl">Vận tốc A</div><div class="readout-val" id="rd-velA">–</div></div>
+      <div class="readout"><div class="readout-lbl">Vận tốc B</div><div class="readout-val" id="rd-velB">–</div></div>
+    </div>
+    <div class="controls">
+      <div class="control-group">
+        <label>Lực đẩy: <span id="pushF-val">100</span> N</label>
+        <input type="range" id="push-force" min="20" max="400" step="10" value="100" oninput="updateSkateControls()">
+      </div>
+      <div class="control-group">
+        <label>Khối lượng A: <span id="massA-val">60</span> kg</label>
+        <input type="range" id="mass-a" min="20" max="150" step="5" value="60" oninput="updateSkateControls()">
+      </div>
+      <div class="control-group">
+        <label>Khối lượng B: <span id="massB-val">80</span> kg</label>
+        <input type="range" id="mass-b" min="20" max="150" step="5" value="80" oninput="updateSkateControls()">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-green" onclick="runSkate()">👊 Đẩy nhau!</button>
+      <button class="btn btn-secondary" onclick="resetSkate()">↺ Đặt lại</button>
+    </div>
+    <div class="info-box">
+      <div class="info-label">💡 Giải thích khoa học</div>
+      Cả hai nhận cùng độ lớn lực, nhưng gia tốc = F/m → người nhẹ hơn <strong>bay đi nhanh hơn</strong>! Đây cũng là lý do tại sao khi bắn súng, người bắn bị giật lùi.
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ===================== PAGE: QUIZ ===================== -->
+<div id="page-quiz" class="page">
+<div class="container">
+  <div class="law-header" style="margin-bottom:32px">
+    <div class="law-icon" style="background:linear-gradient(135deg,#a78bfa33,#a78bfa11);font-size:2.5rem">🧪</div>
+    <div>
+      <div class="law-title" style="color:#a78bfa">Kiểm Tra Kiến Thức</div>
+      <div class="law-desc">10 câu hỏi trắc nghiệm về 3 Định Luật Newton. Mỗi câu đúng được <strong>10 điểm</strong>!</div>
+    </div>
+  </div>
+  <div id="quiz-content"></div>
+  <div id="quiz-final" style="display:none" class="quiz-score">
+    <div class="score-num" id="final-score">0</div>
+    <div class="score-label" id="final-label">/ 100 điểm</div>
+    <p id="final-comment" style="margin:16px 0;color:var(--muted)"></p>
+    <button class="btn btn-primary" onclick="restartQuiz()">🔄 Làm lại</button>
+  </div>
+</div>
+</div>
+
+<!-- ===================== PAGE: ABOUT ===================== -->
+<div id="page-about" class="page">
+<div class="container">
+  <div class="law-header">
+    <div class="law-icon" style="background:#1a2035;font-size:2.5rem">🍎</div>
+    <div>
+      <div class="law-title" style="color:var(--text)">Isaac Newton & Ba Định Luật Bất Hủ</div>
+      <div class="law-desc">Được công bố năm 1687 trong tác phẩm <em>Principia Mathematica</em>, ba định luật Newton đặt nền móng cho cơ học cổ điển và vẫn được ứng dụng rộng rãi đến ngày nay – từ thiết kế xe hơi đến phóng tàu vũ trụ.</div>
+    </div>
+  </div>
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="about-icon">🚀</div>
+      <h3 style="color:var(--accent1)">Định Luật I</h3>
+      <p>Quán tính – Vật giữ nguyên trạng thái khi không có lực ngoài. Ứng dụng: dây an toàn, ABS xe hơi, chuyển động trong vũ trụ.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">⚡</div>
+      <h3 style="color:var(--accent2)">Định Luật II</h3>
+      <p>F = ma – Lực, khối lượng và gia tốc liên hệ nhau. Ứng dụng: tên lửa, động cơ xe, tính toán cầu đường, hàng không vũ trụ.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">💥</div>
+      <h3 style="color:var(--accent3)">Định Luật III</h3>
+      <p>Lực – Phản lực. Ứng dụng: máy bay phản lực, tàu vũ trụ, bơi lội, đẩy và kéo trong mọi hoạt động hàng ngày.</p>
+    </div>
+  </div>
+  <hr class="divider">
+  <div style="text-align:center;color:var(--muted);font-size:0.88rem;line-height:1.8">
+    <p>🎓 Được thiết kế cho học sinh THPT – Newton's World Physics Lab</p>
+    <p>Cảm ơn nhà vật lý N đã tin tưởng và đặt hàng tựa game thú vị này! 🙏</p>
+  </div>
+</div>
+</div>
+
+<script>
+/* ──────────── STARS ──────────── */
+(function(){
+  const wrap = document.getElementById('stars');
+  for(let i=0;i<80;i++){
+    const s = document.createElement('div'); s.className='star';
+    const sz = Math.random()*2+1;
+    s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${(Math.random()*4+2).toFixed(1)}s;--op:${(Math.random()*0.6+0.2).toFixed(2)};animation-delay:${(Math.random()*4).toFixed(1)}s`;
+    wrap.appendChild(s);
+  }
+})();
+
+/* ──────────── TAB SWITCH ──────────── */
+function switchTab(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const tabs=['law1','law2','law3','quiz','about'];
+  document.querySelectorAll('.tab-btn')[tabs.indexOf(id)].classList.add('active');
+  if(id==='quiz') initQuiz();
+}
+
+/* ══════════ LAW 1 ══════════ */
+let sim1Running=false, sim1Anim=null;
+function selectExp1(type){
+  document.getElementById('sim-coin').style.display = type==='coin'?'block':'none';
+  document.getElementById('sim-car').style.display  = type==='car'?'block':'none';
+  document.querySelectorAll('#page-law1 .exp-card').forEach((c,i)=>{
+    c.classList.toggle('active-exp', (type==='coin'&&i===0)||(type==='car'&&i===1));
+  });
+  if(type==='coin'){drawCoinStatic();} else {drawCarStatic();}
+}
+
+// --- COIN SIM ---
+function updateSim1Controls(){
+  document.getElementById('spd-val').textContent = (+document.getElementById('pull-speed').value).toFixed(1);
+  document.getElementById('mass-val').textContent = document.getElementById('coin-mass').value;
+  const spd = +document.getElementById('pull-speed').value;
+  const friction = (50/spd * 0.002).toFixed(3);
+  document.getElementById('rd-speed1').textContent = spd.toFixed(1)+' m/s';
+  document.getElementById('rd-friction1').textContent = friction+' N';
+}
+function drawCoinStatic(){
+  const c = document.getElementById('canvas1a');
+  const ctx = c.getContext('2d');
+  const W=c.width,H=c.height;
+  ctx.clearRect(0,0,W,H);
+  // table
+  ctx.fillStyle='#1e2540'; ctx.fillRect(0,H*0.6,W,H*0.4);
+  ctx.fillStyle='#2a3560'; ctx.fillRect(0,H*0.6,W,8);
+  // paper
+  ctx.fillStyle='#fffde7'; ctx.fillRect(W*0.15,H*0.55,W*0.6,H*0.08);
+  ctx.strokeStyle='#f5c842'; ctx.lineWidth=1.5; ctx.strokeRect(W*0.15,H*0.55,W*0.6,H*0.08);
+  // coin
+  ctx.beginPath(); ctx.arc(W*0.45,H*0.52,18,0,Math.PI*2);
+  ctx.fillStyle='#ffd54f'; ctx.fill();
+  ctx.strokeStyle='#f5c842'; ctx.lineWidth=2; ctx.stroke();
+  ctx.fillStyle='#0b0e1a'; ctx.font='bold 11px Nunito'; ctx.textAlign='center';
+  ctx.fillText('xu',W*0.45,H*0.525);
+  // arrow indicating pull
+  ctx.fillStyle='#4fc3f7'; ctx.font='14px Nunito'; ctx.textAlign='center';
+  ctx.fillText('← kéo giấy',W*0.26,H*0.58+20);
+}
+let coinX=0, coinPaperX=0, coinRunning=false;
+function runSim1(){
+  if(coinRunning) return;
+  coinRunning=true;
+  const spd = +document.getElementById('pull-speed').value;
+  const fast = spd >= 2.0;
+  const c=document.getElementById('canvas1a'), ctx=c.getContext('2d');
+  const W=c.width,H=c.height;
+  let paperOff=0, coinOff=0, t=0;
+  const maxPaper = W*0.65;
+  document.getElementById('rd-result1').textContent='…';
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#1e2540'; ctx.fillRect(0,H*0.6,W,H*0.4);
+    ctx.fillStyle='#2a3560'; ctx.fillRect(0,H*0.6,W,8);
+    paperOff += spd*7;
+    if(!fast) coinOff += spd*3.5;
+    else coinOff += 0.3;
+    if(paperOff>maxPaper){
+      coinRunning=false;
+      document.getElementById('rd-result1').textContent = fast?'Đứng yên ✓':'Bị kéo theo ✗';
+      document.getElementById('rd-result1').style.color = fast?'#66bb6a':'#ef5350';
+      return;
+    }
+    // paper
+    ctx.fillStyle='#fffde7'; ctx.fillRect(W*0.15+paperOff,H*0.55,W*0.6,H*0.08);
+    ctx.strokeStyle='#f5c842'; ctx.lineWidth=1.5; ctx.strokeRect(W*0.15+paperOff,H*0.55,W*0.6,H*0.08);
+    // coin
+    const cx=W*0.45+coinOff;
+    ctx.beginPath(); ctx.arc(cx,H*0.52,18,0,Math.PI*2);
+    ctx.fillStyle='#ffd54f'; ctx.fill();
+    ctx.strokeStyle='#f5c842'; ctx.lineWidth=2; ctx.stroke();
+    ctx.fillStyle='#0b0e1a'; ctx.font='bold 11px Nunito'; ctx.textAlign='center';
+    ctx.fillText('xu',cx,H*0.525);
+    t++;
+    requestAnimationFrame(frame);
+  }
+  frame();
+}
+function resetSim1(){
+  coinRunning=false;
+  drawCoinStatic();
+  document.getElementById('rd-result1').textContent='–';
+  document.getElementById('rd-result1').style.color='#66bb6a';
+}
+
+// --- CAR SIM ---
+function updateCarControls(){
+  const v=+document.getElementById('car-speed').value;
+  const m=+document.getElementById('passenger-mass').value;
+  const b=+document.getElementById('seatbelt').value;
+  document.getElementById('cv-val').textContent=v;
+  document.getElementById('pm-val').textContent=m;
+  document.getElementById('belt-val').textContent=b?'Có':'Không';
+  const vms=v/3.6;
+  const F=(m*vms*0.6).toFixed(0);
+  document.getElementById('rd-carspeed').textContent=v+' km/h';
+  document.getElementById('rd-inertiaF').textContent=F+' N';
+  document.getElementById('rd-safe').textContent='–';
+  drawCarStatic();
+}
+let carRunning=false;
+function drawCarStatic(){
+  const c=document.getElementById('canvas1b'), ctx=c.getContext('2d');
+  const W=c.width,H=c.height;
+  ctx.clearRect(0,0,W,H);
+  drawRoad(ctx,W,H);
+  drawCar(ctx,W*0.3,H*0.45,false);
+  drawPerson(ctx,W*0.38,H*0.38,false,+document.getElementById('seatbelt').value===1);
+}
+function drawRoad(ctx,W,H){
+  ctx.fillStyle='#263040'; ctx.fillRect(0,H*0.7,W,H*0.3);
+  ctx.fillStyle='#2a3550'; ctx.fillRect(0,H*0.7,W,6);
+  for(let i=0;i<8;i++){
+    ctx.fillStyle='#f5c842'; ctx.fillRect(80+i*100,H*0.75,60,8);
+  }
+}
+function drawCar(ctx,x,y,braking){
+  ctx.fillStyle=braking?'#ef5350':'#4fc3f7';
+  ctx.beginPath(); ctx.roundRect(x,y,160,60,10); ctx.fill();
+  ctx.fillStyle='#29b6f6';
+  ctx.beginPath(); ctx.roundRect(x+20,y-30,120,40,8); ctx.fill();
+  ctx.fillStyle='#1a2035';
+  ctx.beginPath(); ctx.arc(x+30,y+60,18,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(x+130,y+60,18,0,Math.PI*2); ctx.fill();
+  if(braking){
+    ctx.fillStyle='#ef5350cc';
+    for(let i=0;i<3;i++){
+      ctx.beginPath(); ctx.arc(x-20-i*15,y+70,4-i,0,Math.PI*2); ctx.fill();
+    }
+  }
+}
+function drawPerson(ctx,x,y,flying,belt){
+  ctx.fillStyle=belt?'#66bb6a':'#ef5350';
+  ctx.beginPath(); ctx.arc(x,y,12,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#e8ecf5';
+  ctx.beginPath(); ctx.moveTo(x,y+12); ctx.lineTo(x-8,y+35); ctx.lineTo(x+8,y+35); ctx.closePath(); ctx.fill();
+  if(belt){
+    ctx.strokeStyle='#f5c842'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(x-5,y+5); ctx.lineTo(x+10,y+30); ctx.stroke();
+  }
+}
+function runSimCar(){
+  if(carRunning) return; carRunning=true;
+  const v=+document.getElementById('car-speed').value;
+  const belt=+document.getElementById('seatbelt').value===1;
+  const c=document.getElementById('canvas1b'), ctx=c.getContext('2d');
+  const W=c.width,H=c.height;
+  let carOff=0, personOff=0, phase='brake', t=0;
+  function frame(){
+    ctx.clearRect(0,0,W,H); drawRoad(ctx,W,H);
+    if(phase==='brake'){
+      carOff -= v*0.15;
+      if(!belt) personOff += v*0.08;
+      if(t>30){ phase='done'; carRunning=false;
+        document.getElementById('rd-safe').textContent=belt?'An toàn ✓':'Nguy hiểm ✗';
+        document.getElementById('rd-safe').style.color=belt?'#66bb6a':'#ef5350';
+        return;
+      }
+    }
+    drawCar(ctx,W*0.3+carOff,H*0.45,true);
+    drawPerson(ctx,W*0.38+personOff,H*0.38,personOff>30,belt);
+    t++; requestAnimationFrame(frame);
+  }
+  frame();
+}
+function resetSimCar(){
+  carRunning=false;
+  document.getElementById('rd-safe').textContent='–';
+  document.getElementById('rd-safe').style.color='#66bb6a';
+  drawCarStatic();
+}
+
+/* ══════════ LAW 2 ══════════ */
+function selectExp2(type){
+  document.getElementById('sim-rocket').style.display=type==='rocket'?'block':'none';
+  document.getElementById('sim-slope').style.display=type==='slope'?'block':'none';
+  document.querySelectorAll('#page-law2 .exp-card').forEach((c,i)=>{
+    c.classList.toggle('active-exp',(type==='rocket'&&i===0)||(type==='slope'&&i===1));
+  });
+  if(type==='rocket') drawRocketStatic(); else {updateSlopeControls(); drawSlopeStatic();}
+}
+
+// --- ROCKET ---
+function updateRocketControls(){
+  const F=+document.getElementById('thrust').value;
+  const m=+document.getElementById('rocket-mass').value;
+  document.getElementById('thrust-val').textContent=F;
+  document.getElementById('rmass-val').textContent=m;
+  document.getElementById('rd-thrust').textContent=F+' N';
+  document.getElementById('rd-rmass').textContent=m+' kg';
+  const g=9.8, a=((F-m*g)/m).toFixed(2);
+  document.getElementById('rd-accel').textContent=(a>0?'+':'')+a+' m/s²';
+}
+function drawRocketStatic(){
+  const c=document.getElementById('canvas2a'), ctx=c.getContext('2d');
+  const W=c.width,H=c.height;
+  ctx.clearRect(0,0,W,H);
+  drawSpace(ctx,W,H);
+  drawRocketShape(ctx,W/2,H*0.7,0);
+}
+function drawSpace(ctx,W,H){
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#08101e'); g.addColorStop(1,'#0b1830');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#263040'; ctx.fillRect(0,H*0.9,W,H*0.1);
+  for(let i=0;i<30;i++){
+    ctx.fillStyle='rgba(255,255,255,'+Math.random()*0.5+')';
+    ctx.beginPath(); ctx.arc(Math.random()*W,Math.random()*H*0.9,Math.random()*1.5+0.5,0,Math.PI*2); ctx.fill();
+  }
+}
+function drawRocketShape(ctx,x,y,flame){
+  // body
+  ctx.fillStyle='#e8ecf5';
+  ctx.beginPath(); ctx.roundRect(x-15,y-50,30,55,5); ctx.fill();
+  // nose
+  ctx.fillStyle='#4fc3f7';
+  ctx.beginPath(); ctx.moveTo(x,y-80); ctx.lineTo(x-15,y-50); ctx.lineTo(x+15,y-50); ctx.closePath(); ctx.fill();
+  // fins
+  ctx.fillStyle='#ef5350';
+  ctx.beginPath(); ctx.moveTo(x-15,y+5); ctx.lineTo(x-30,y+20); ctx.lineTo(x-15,y-10); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(x+15,y+5); ctx.lineTo(x+30,y+20); ctx.lineTo(x+15,y-10); ctx.fill();
+  // flame
+  if(flame>0){
+    const fg=ctx.createRadialGradient(x,y+10,2,x,y+10,20+flame*10);
+    fg.addColorStop(0,'#fff'); fg.addColorStop(0.3,'#f5c842'); fg.addColorStop(0.7,'#ef5350'); fg.addColorStop(1,'transparent');
+    ctx.fillStyle=fg;
+    ctx.beginPath(); ctx.ellipse(x,y+20+flame*5,10+flame*3,25+flame*10,0,0,Math.PI*2); ctx.fill();
+  }
+}
+let rocketRunning=false, rocketY=0;
+function runRocket(){
+  if(rocketRunning) return; rocketRunning=true;
+  const F=+document.getElementById('thrust').value;
+  const m=+document.getElementById('rocket-mass').value;
+  const g=9.8, netF=F-m*g;
+  const c=document.getElementById('canvas2a'), ctx=c.getContext('2d');
+  const W=c.width,H=c.height;
+  let ry=H*0.7, vel=0, height=0;
+  function frame(){
+    ctx.clearRect(0,0,W,H); drawSpace(ctx,W,H);
+    if(netF>0){
+      const a=netF/m;
+      vel+=a*0.016; ry-=vel;
+      height+=vel*0.5;
+      document.getElementById('rd-height').textContent=Math.round(height)+' m';
+    } else {
+      vel -= g*0.016; ry-=vel;
+      if(ry>H*0.7){ry=H*0.7;vel=0;}
+    }
+    drawRocketShape(ctx,W/2,ry,netF>0?Math.min(3,netF/100):0.5);
+    if(ry<-100||height>5000){
+      rocketRunning=false; return;
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+}
+function resetRocket(){
+  rocketRunning=false;
+  drawRocketStatic();
+  document.getElementById('rd-height').textContent='0 m';
+}
+
+// --- SLOPE ---
+function updateSlopeControls(){
+  const ang=+document.getElementById('slope-angle').value;
+  const m=+document.getElementById('slope-mass').value;
+  const mu=+document.getElementById('mu').value;
+  document.getElementById('angle-val').textContent=ang;
+  document.getElementById('smass-val').textContent=m;
+  document.getElementById('mu-val').textContent=mu.toFixed(2);
+  const g=9.8, rad=ang*Math.PI/180;
+  const a=g*Math.sin(rad)-mu*g*Math.cos(rad);
+  document.getElementById('rd-angle').textContent=ang+'°';
+  document.getElementById('rd-slp-accel').textContent=(a>0?a.toFixed(2):'0.00')+' m/s²';
+  document.getElementById('rd-slp-vel').textContent=(a>0?(a*2).toFixed(2):'0.00')+' m/s';
+  drawSlopeStatic();
+}
+function drawSlopeStatic(){
+  const c=document.getElementById('canvas2b'), ctx=c.getContext('2d');
+  const W=c.width,H=c.height;
+  const ang=+document.getElementById('slope-angle').value;
+  ctx.clearRect(0,0,W,H);
+  const g2=ctx.createLinearGradient(0,0,0,H);
+  g2.addColorStop(0,'#0a1020'); g2.addColorStop(1,'#0f1828');
+  ctx.fillStyle=g2; ctx.fillRect(0,0,W,H);
+  // slope
+  const bx=W*0.7, by=H*0.85, len=W*0.55;
+  const rad=ang*Math.PI/180;
+  const tx=bx-len*Math.cos(rad), ty=by-len*Math.sin(rad);
+  ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(tx,ty); ctx.lineTo(tx,by); ctx.closePath();
+  ctx.fillStyle='#1e3a50'; ctx.fill();
+  ctx.strokeStyle='#4fc3f7'; ctx.lineWidth=2; ctx.stroke();
+  // angle label
+  ctx.fillStyle='var(--accent2)'; ctx.font='bold 13px Nunito'; ctx.textAlign='left';
+  ctx.fillText(ang+'°',tx+6,by-8);
+  // box on slope
+  const bpos=0.6;
+  const ox=tx+(bx-tx)*bpos, oy=ty+(by-ty)*bpos;
+  ctx.save(); ctx.translate(ox,oy); ctx.rotate(-rad);
+  ctx.fillStyle='#ef5350'; ctx.fillRect(-15,-15,30,25);
+  ctx.strokeStyle='#fff'; ctx.lineWidth=1.5; ctx.strokeRect(-15,-15,30,25);
+  ctx.restore();
+  // ground
+  ctx.fillStyle='#263040'; ctx.fillRect(0,H*0.85,W,H*0.15);
+}
+let slopeRunning=false;
+function runSlope(){
+  if(slopeRunning) return; slopeRunning=true;
+  const ang=+document.getElementById('slope-angle').value;
+  const mu=+document.getElementById('mu').value;
+  const c=document.getElementById('canvas2b'), ctx=c.getContext('2d');
+  const W=c.width,H=c.height;
+  const rad=ang*Math.PI/180;
+  const g=9.8, a=Math.max(0,g*Math.sin(rad)-mu*g*Math.cos(rad));
+  const bx=W*0.7, by=H*0.85, len=W*0.55;
+  const tx=bx-len*Math.cos(rad), ty=by-len*Math.sin(rad);
+  let t=0, bpos=0.05;
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    const g2=ctx.createLinearGradient(0,0,0,H);
+    g2.addColorStop(0,'#0a1020'); g2.addColorStop(1,'#0f1828');
+    ctx.fillStyle=g2; ctx.fillRect(0,0,W,H);
+    ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(tx,ty); ctx.lineTo(tx,by); ctx.closePath();
+    ctx.fillStyle='#1e3a50'; ctx.fill();
+    ctx.strokeStyle='#4fc3f7'; ctx.lineWidth=2; ctx.stroke();
+    ctx.fillStyle='var(--accent2)'; ctx.font='bold 13px Nunito'; ctx.textAlign='left';
+    ctx.fillText(ang+'°',tx+6,by-8);
+    ctx.fillStyle='#263040'; ctx.fillRect(0,H*0.85,W,H*0.15);
+    bpos += a*0.0006; if(bpos>0.98) bpos=0.98;
+    const ox=tx+(bx-tx)*bpos, oy=ty+(by-ty)*bpos;
+    ctx.save(); ctx.translate(ox,oy); ctx.rotate(-rad);
+    ctx.fillStyle='#ef5350'; ctx.fillRect(-15,-15,30,25);
+    ctx.strokeStyle='#fff'; ctx.lineWidth=1.5; ctx.strokeRect(-15,-15,30,25);
+    ctx.restore();
+    // speed trail
+    if(a>0){
+      ctx.globalAlpha=0.3;
+      ctx.fillStyle='#ef5350';
+      for(let i=1;i<=3;i++){
+        const pp=Math.max(0,bpos-i*0.04);
+        const px=tx+(bx-tx)*pp, py=ty+(by-ty)*pp;
+        ctx.save(); ctx.translate(px,py); ctx.rotate(-rad);
+        ctx.fillRect(-12,-12,24,20); ctx.restore();
+      }
+      ctx.globalAlpha=1;
+    }
+    t++;
+    if(bpos>=0.98){ slopeRunning=false; return; }
+    requestAnimationFrame(frame);
+  }
+  frame();
+}
+function resetSlope(){ slopeRunning=false; drawSlopeStatic(); }
+
+/* ══════════ LAW 3 ══════════ */
+function selectExp3(type){
+  document.getElementById('sim-balloon').style.display=type==='balloon'?'block':'none';
+  document.getElementById('sim-skate').style.display=type==='skate'?'block':'none';
+  document.querySelectorAll('#page-law3 .exp-card').forEach((c,i)=>{
+    c.classList.toggle('active-exp',(type==='balloon'&&i===0)||(type==='skate'&&i===1));
+  });
+  if(type==='balloon'){drawBalloonStatic();updateBalloonControls();}
+  else {drawSkateStatic();updateSkateControls();}
+}
+
+// --- BALLOON ---
+function updateBalloonControls(){
+  const air=+document.getElementById('balloon-air').value;
+  const bm=+document.getElementById('balloon-mass').value;
+  document.getElementById('air-val').textContent=air.toFixed(1);
+  document.getElementById('bmass-val').textContent=bm;
+  document.getElementById('rd-air').textContent=air.toFixed(1)+' atm';
+  const F=(air*0.5).toFixed(2);
+  document.getElementById('rd-bforce').textContent=F+' N';
+}
+function drawBalloonStatic(){
+  const c=document.getElementById('canvas3a'), ctx=c.getContext('2d');
+  const W=c.width,H=c.height;
+  ctx.clearRect(0,0,W,H);
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#0a1020'); g.addColorStop(1,'#0f1828');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  // floor
+  ctx.fillStyle='#1e2a40'; ctx.fillRect(0,H*0.85,W,H*0.15);
+  drawBalloonShape(ctx,W*0.5,H*0.45,+document.getElementById('balloon-air').value,false);
+  // arrows
+  ctx.fillStyle='#4fc3f7'; ctx.font='bold 13px Nunito'; ctx.textAlign='center';
+  ctx.fillText('→ bay về phía này',W*0.75,H*0.45);
+  ctx.fillStyle='#ef5350';
+  ctx.fillText('← khí phụt ra',W*0.25,H*0.45);
+}
+function drawBalloonShape(ctx,x,y,air,flying){
+  const r=20+air*15;
+  // balloon body
+  const bg=ctx.createRadialGradient(x-r*0.3,y-r*0.3,r*0.1,x,y,r);
+  bg.addColorStop(0,'#ef9a9a'); bg.addColorStop(1,'#c62828');
+  ctx.beginPath(); ctx.ellipse(x,y,r,r*1.1,0,0,Math.PI*2);
+  ctx.fillStyle=bg; ctx.fill();
+  ctx.strokeStyle='#ef5350'; ctx.lineWidth=1.5; ctx.stroke();
+  // highlight
+  ctx.beginPath(); ctx.ellipse(x-r*0.25,y-r*0.3,r*0.2,r*0.15,-.5,0,Math.PI*2);
+  ctx.fillStyle='rgba(255,255,255,0.3)'; ctx.fill();
+  // knot + string
+  ctx.fillStyle='#bf360c'; ctx.beginPath(); ctx.arc(x,y+r*1.1+3,4,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle='#bf360c'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(x,y+r*1.1+7); ctx.lineTo(x,y+r*1.1+25); ctx.stroke();
+  // air puff if flying
+  if(flying){
+    for(let i=0;i<4;i++){
+      ctx.globalAlpha=(1-i*0.25);
+      ctx.beginPath(); ctx.arc(x-r-i*12,y+5,4-i,0,Math.PI*2);
+      ctx.fillStyle='#90caf9'; ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+}
+let balloonRunning=false;
+function runBalloon(){
+  if(balloonRunning) return; balloonRunning=true;
+  const air=+document.getElementById('balloon-air').value;
+  const bm=+document.getElementById('balloon-mass').value/1000;
+  const c=document.getElementById('canvas3a'), ctx=c.getContext('2d');
+  const W=c.width,H=c.height;
+  const F=air*0.5;
+  const a=F/bm;
+  let bx=W*0.5, vel=0, t=0;
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    const g2=ctx.createLinearGradient(0,0,0,H);
+    g2.addColorStop(0,'#0a1020'); g2.addColorStop(1,'#0f1828');
+    ctx.fillStyle=g2; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#1e2a40'; ctx.fillRect(0,H*0.85,W,H*0.15);
+    vel += a*0.008; bx += vel;
+    drawBalloonShape(ctx,bx,H*0.45,air,true);
+    document.getElementById('rd-bvel').textContent=vel.toFixed(1)+' m/s';
+    t++;
+    if(bx>W+50){ balloonRunning=false; return; }
+    requestAnimationFrame(frame);
+  }
+  frame();
+}
+function resetBalloon(){ balloonRunning=false; drawBalloonStatic(); document.getElementById('rd-bvel').textContent='0 m/s'; }
+
+// --- SKATE ---
+function updateSkateControls(){
+  const F=+document.getElementById('push-force').value;
+  const mA=+document.getElementById('mass-a').value;
+  const mB=+document.getElementById('mass-b').value;
+  document.getElementById('pushF-val').textContent=F;
+  document.getElementById('massA-val').textContent=mA;
+  document.getElementById('massB-val').textContent=mB;
+  document.getElementById('rd-pushF').textContent=F+' N';
+  const aA=(F/mA).toFixed(2), aB=(F/mB).toFixed(2);
+  document.getElementById('rd-velA').textContent='a='+aA+' m/s²';
+  document.getElementById('rd-velB').textContent='a='+aB+' m/s²';
+  drawSkateStatic();
+}
+function drawSkateStatic(){
+  const c=document.getElementById('canvas3b'), ctx=c.getContext('2d');
+  const W=c.width,H=c.height;
+  ctx.clearRect(0,0,W,H);
+  const g2=ctx.createLinearGradient(0,0,0,H);
+  g2.addColorStop(0,'#0a1020'); g2.addColorStop(1,'#0f1828');
+  ctx.fillStyle=g2; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#1e2a40'; ctx.fillRect(0,H*0.78,W,H*0.22);
+  drawSkater(ctx,W*0.35,H*0.6,'#4fc3f7','A',+document.getElementById('mass-a').value,false,0);
+  drawSkater(ctx,W*0.65,H*0.6,'#f5c842','B',+document.getElementById('mass-b').value,false,0);
+}
+function drawSkater(ctx,x,y,color,label,mass,moved,offset){
+  const px=x+offset;
+  ctx.fillStyle=color;
+  ctx.beginPath(); ctx.arc(px,y-35,14,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(px,y-21); ctx.lineTo(px-10,y); ctx.lineTo(px+10,y); ctx.closePath(); ctx.fill();
+  // board
+  ctx.fillStyle='#2a3550'; ctx.fillRect(px-18,y,36,8);
+  ctx.fillStyle='#888'; ctx.beginPath(); ctx.arc(px-10,y+8,5,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(px+10,y+8,5,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#fff'; ctx.font='bold 12px Nunito'; ctx.textAlign='center';
+  ctx.fillText(label+' ('+mass+'kg)',px,y-52);
+}
+let skateRunning=false;
+function runSkate(){
+  if(skateRunning) return; skateRunning=true;
+  const F=+document.getElementById('push-force').value;
+  const mA=+document.getElementById('mass-a').value;
+  const mB=+document.getElementById('mass-b').value;
+  const c=document.getElementById('canvas3b'), ctx=c.getContext('2d');
+  const W=c.width,H=c.height;
+  const aA=F/mA, aB=F/mB;
+  let velA=0, velB=0, offA=0, offB=0;
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    const g2=ctx.createLinearGradient(0,0,0,H);
+    g2.addColorStop(0,'#0a1020'); g2.addColorStop(1,'#0f1828');
+    ctx.fillStyle=g2; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#1e2a40'; ctx.fillRect(0,H*0.78,W,H*0.22);
+    velA+=aA*0.008; offA-=velA;
+    velB+=aB*0.008; offB+=velB;
+    drawSkater(ctx,W*0.35,H*0.6,'#4fc3f7','A',mA,true,offA);
+    drawSkater(ctx,W*0.65,H*0.6,'#f5c842','B',mB,true,offB);
+    document.getElementById('rd-velA').textContent=velA.toFixed(2)+' m/s ←';
+    document.getElementById('rd-velB').textContent=velB.toFixed(2)+' m/s →';
+    if(Math.abs(offA)>W*0.4||offB>W*0.4){ skateRunning=false; return; }
+    requestAnimationFrame(frame);
+  }
+  frame();
+}
+function resetSkate(){ skateRunning=false; updateSkateControls(); }
+
+/* ══════════ QUIZ ══════════ */
+const quizData = [
+  { q:"Một chiếc xe đang chạy đột ngột phanh gấp, hành khách bị lao về phía trước. Hiện tượng này minh họa:", opts:["Định Luật I – Quán tính","Định Luật II – F=ma","Định Luật III – Lực phản lực","Không liên quan đến định luật Newton"], ans:0, exp:"Hành khách tiếp tục chuyển động về phía trước do quán tính – đây chính là nội dung của Định Luật I Newton." },
+  { q:"Theo Định Luật II Newton, nếu khối lượng vật tăng gấp đôi trong khi lực không đổi thì gia tốc sẽ:", opts:["Tăng gấp đôi","Giảm còn một nửa","Không thay đổi","Tăng gấp bốn"], ans:1, exp:"a = F/m. Khi m tăng gấp đôi, a giảm còn a/2." },
+  { q:"Một tên lửa phóng lên bằng cách đẩy khí ra phía sau. Đây là ứng dụng của:", opts:["Định Luật I","Định Luật II","Định Luật III","Cả ba định luật"], ans:3, exp:"Tên lửa áp dụng cả 3 định luật: I (quán tính nhiên liệu), II (F=ma), III (lực phản lực khí đẩy tên lửa tiến)." },
+  { q:"Lực do vật A tác dụng lên vật B và lực do vật B tác dụng lên vật A có đặc điểm gì?", opts:["Cùng chiều, bằng độ lớn","Ngược chiều, khác độ lớn","Ngược chiều, bằng độ lớn, cùng đường thẳng","Cùng chiều, tác dụng lên cùng vật"], ans:2, exp:"Định Luật III: hai lực luôn bằng độ lớn, ngược chiều và nằm trên cùng một đường thẳng." },
+  { q:"Khi kéo tờ giấy nhanh ra khỏi bàn, đồng xu nằm trên giấy gần như không di chuyển. Giải thích:", opts:["Giấy không đủ nặng để kéo xu","Thời gian tác dụng lực ngắn, xung lực nhỏ – quán tính giữ xu đứng yên","Trọng lực giữ xu lại","Xu có khối lượng quá nhỏ"], ans:1, exp:"Khi kéo nhanh, thời gian tác dụng ma sát rất ngắn → xung lực truyền cho xu nhỏ → xu hầu như không động nhờ quán tính." },
+  { q:"Vật trượt trên mặt phẳng nghiêng (bỏ qua ma sát). Gia tốc của vật phụ thuộc vào:", opts:["Chỉ khối lượng vật","Chỉ góc nghiêng","Khối lượng và góc nghiêng","Chỉ trọng lực (không đổi)"], ans:1, exp:"a = g·sinθ – ma sát = 0. Khối lượng không ảnh hưởng vì lực và quán tính đều tỉ lệ với m (chúng triệt tiêu nhau)." },
+  { q:"Hai người đứng trên ván trượt đẩy nhau. Người A (50 kg) và người B (100 kg). So sánh gia tốc:", opts:["Gia tốc A = Gia tốc B","Gia tốc A = 2 × Gia tốc B","Gia tốc B = 2 × Gia tốc A","Gia tốc phụ thuộc người đẩy mạnh hơn"], ans:1, exp:"Lực bằng nhau, a=F/m. Người A (50kg) có a_A = F/50, người B (100kg) có a_B = F/100 = a_A/2. Vậy a_A = 2·a_B." },
+  { q:"Đơn vị của lực trong hệ SI là gì?", opts:["Kilogram (kg)","Newton (N)","Joule (J)","Pascal (Pa)"], ans:1, exp:"Đơn vị lực trong SI là Newton (N). 1 N = 1 kg·m/s²." },
+  { q:"Một vật đứng yên trên mặt bàn. Trọng lực và phản lực từ bàn tác dụng lên vật là ví dụ của:", opts:["Định Luật I (tổng lực = 0)","Định Luật III (cặp lực-phản lực)","Cả Định Luật I và III","Định Luật II"], ans:2, exp:"Đây là ví dụ của cả hai: Luật I (vật đứng yên vì ΣF=0) và Luật III (trọng lực xuống và phản lực pháp tuyến lên là cặp lực-phản lực)." },
+  { q:"Theo Định Luật I, vật nào sau đây có xu hướng bảo toàn chuyển động tốt nhất khi không có lực ngoài?", opts:["Vật nhẹ, nhỏ","Vật nặng, lớn","Vật đang chuyển động nhanh","Tất cả đều bảo toàn chuyển động như nhau"], ans:3, exp:"Định Luật I áp dụng cho mọi vật bất kể khối lượng – tất cả đều giữ nguyên trạng thái chuyển động khi ΣF = 0." }
+];
+let qIndex=0, score=0, answered=[];
+function initQuiz(){
+  qIndex=0; score=0; answered=Array(quizData.length).fill(false);
+  document.getElementById('quiz-final').style.display='none';
+  renderQuiz();
+}
+function renderQuiz(){
+  const qc=document.getElementById('quiz-content');
+  qc.innerHTML='';
+  quizData.forEach((q,i)=>{
+    const div=document.createElement('div'); div.className='quiz-card'; div.id='qcard-'+i;
+    div.innerHTML=`<div class="quiz-q"><span class="q-num">${i+1}.</span>${q.q}</div>
+    <div class="quiz-opts">${q.opts.map((o,j)=>`<button class="quiz-opt" id="qopt-${i}-${j}" onclick="answerQ(${i},${j})">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}</div>
+    <div class="quiz-explain" id="qexp-${i}">✅ ${q.exp}</div>`;
+    qc.appendChild(div);
+  });
+}
+function answerQ(qi,oi){
+  if(answered[qi]) return;
+  answered[qi]=true;
+  const q=quizData[qi];
+  const opts=document.querySelectorAll(`[id^="qopt-${qi}-"]`);
+  opts.forEach((o,j)=>{
+    o.disabled=true;
+    if(j===q.ans) o.classList.add('correct');
+    else if(j===oi) o.classList.add('wrong');
+  });
+  if(oi===q.ans) score+=10;
+  document.getElementById('qexp-'+qi).style.display='block';
+  if(answered.every(Boolean)){
+    setTimeout(()=>{
+      document.getElementById('quiz-content').style.display='none';
+      document.getElementById('quiz-final').style.display='block';
+      document.getElementById('final-score').textContent=score;
+      const comments=['Cần ôn thêm! 📚','Tiếp tục cố gắng! 💪','Khá tốt! 👍','Giỏi lắm! 🌟','Xuất sắc! 🏆'];
+      document.getElementById('final-comment').textContent=comments[Math.floor(score/25)];
+    },1000);
+  }
+}
+function restartQuiz(){
+  document.getElementById('quiz-content').style.display='block';
+  initQuiz();
+}
+
+/* ── INIT ── */
+window.onload=function(){
+  drawCoinStatic(); updateSim1Controls();
+  updateRocketControls(); drawRocketStatic();
+  drawBalloonStatic(); updateBalloonControls();
+  drawSkateStatic(); updateSkateControls();
+  updateCarControls();
+};
+</script>
+</body>
+</html>
